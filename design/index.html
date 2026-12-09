@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gabrielle eisenberg</title>
+    <link rel="icon" href="portrait.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="dist/css/lightbox.min.css">
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia;
+    color: #333;
+    line-height: 1.7;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../frontdoor.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: .8;
+    z-index: -1;
+}
+
+    header {
+
+background-image:
+    linear-gradient(
+        rgba(0,0,0,.35),
+        rgba(0,0,0,.35)
+    ),
+    url("../frontpan.png");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+color: white;
+text-align: center;
+
+padding: 60px 20px;
+}
+
+    header h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+
+    background: linear-gradient(
+        240deg,
+        #ffffff 20%,
+        #d7b8ff 40%,
+        #8f5bd3 50%,
+        #d7b8ff 60%,
+        #ffffff 80%
+    );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    animation: shine 8s linear infinite;
+
+    text-shadow: 0 0 15px rgba(255,255,255,.25);
+}
+
+
+@keyframes shine {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+header p {
+
+font-size: 1.15rem;
+margin: 0;
+}
+
+
+header p {
+
+font-size: 1.15rem;
+
+color: white;
+
+text-shadow: 0 0 10px rgba(0,0,0,.9);
+
+
+}
+
+nav {
+
+background: rgba(0,0,0,.45);
+
+display: flex;
+
+justify-content: center;
+
+flex-wrap: wrap;
+
+gap: 10px;
+
+padding: 8px;
+}
+
+nav a {
+
+color: white;
+
+text-decoration: none;
+
+padding: 8px 14px;
+
+border-radius: 6px;
+
+transition: .3s;
+}
+
+nav a:hover {
+
+background: rgba(255,255,255,.18);
+
+}
+
+nav a.active {
+
+border-bottom: 2px solid white;
+
+}
+
+main {
+
+max-width:1100px;
+
+margin:auto;
+
+padding:20px 20px;
+
+text-align:center;
+
+}
+
+        .headerphoto {
+            float: center;
+        }
+
+        .imagebox {
+            display: inline-block;
+            margin: 12px;
+            width: 200px;
+        }
+
+        .imagebox2 {
+            display: inline-block;
+            margin: 20px;
+            width: 300px;
+        }
+
+        .imagebox img {
+            width: 200px;
+            height: 300px;
+            margin: 10px;
+        }
+
+
+        .intro {
+
+max-width:750px;
+
+margin:40px auto;
+
+background:rgba(0,0,0,.30);
+
+box-shadow:
+    0 10px 100px rgba(0,0,0,.9);
+
+padding:20px;
+
+border-radius:10px;
+
+backdrop-filter:blur(100px);
+
+}
+
+.intro p {
+
+color:white;
+
+font-size:1.05rem;
+
+text-shadow:0 0 10px rgba(0,0,0,.5);
+
+} 
+
+/* Image Sections */
+
+.gallery-section {
+    max-width: 1100px;
+    margin: 10px auto 60px;
+    padding: 10 px 20px 20px;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px rgba(0,0,0,.9);
+    font-weight: bolder;
+    
+}
+
+.description-box {
+    max-width: 750px;
+    margin: 0 auto 40px;
+
+    background: rgba(0,0,0,.30);
+    padding: 20px;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 1.05rem;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.35);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    text-shadow: 0 0 8px rgba(0,0,0,.8);
+}
+
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+
+.gallery-box {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: rgba(0,0,0,.3);
+}
+
+
+.gallery-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: .3s;
+}
+
+
+.gallery-box img:hover {
+    transform: scale(1.05);
+}
+
+.gallery-caption {
+    margin-top: 8px;
+    padding: 0;
+
+    background: none;
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    color: white;
+    text-align: center;
+
+    text-shadow: 0 0 8px rgba(0,0,0,.8);
+}
+
+.gallery-caption h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+
+.gallery-caption p {
+    font-size: .9rem;
+    color: rgba(255,255,255,.85);
+}
+
+hr{
+    width:80%;
+    margin:70px auto;
+    border:none;
+    border-top:1px solid white;
+}
+
+
+footer {
+
+text-align:center;
+
+padding:30px 20px;
+
+color:white;
+
+text-shadow:0 0 10px rgba(0,0,0,.5);
+
+}
+
+footer a {
+
+color: white;
+
+text-decoration: none;
+
+}
+
+footer a:hover {
+
+text-decoration: underline;
+
+}
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>gabrielle eisenberg</h1>
+        
+        <p>
+        graphic design work
+        </p>
+        
+        </header>
+    <nav>
+ <a href="../index.html">home</a>
+<a class="active" href="../design/index.html">design</a>
+<a href="../photo/index.html">photo</a> 
+<a href="../video/index.html">video</a> 
+    </nav>
+    
+    <section class="gallery-section">
+
+        <h2></h2>
+    
+        <div class="description-box">
+            <p>
+                miscallenous school work, spanning
+                from exhibition posters to personal projects. 
+                sites used: procreate, canva, adobe indesign.
+            
+            </p>
+
+            <p> (click each photo to enlarge)</p>
+        </div>
+    
+    
+        <div class="gallery-grid">
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="srproj1.png" data-lightbox="latest">
+                        <img src="srproj1.png" alt="senior thesis poster (2026)">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>senior thesis poster</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="srproj2.png" data-lightbox="latest">
+                        <img src="srproj2.png" alt="senior thesis poster 2">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>cartoon promo for my senior thesis </h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="poster20261.png" data-lightbox="latest">
+                        <img src="poster20261.png" alt="info aesthetics poster">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>college class exhibition poster</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="mom.png" data-lightbox="latest">
+                        <img src="mom.png" alt="edited digital drawing of my mom and i">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>part of school installation titled "3265" </h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="poster20262.png" data-lightbox="latest">
+                        <img src="poster20262.png" alt="original political artwork">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>untitled political art piece </h3>
+                    <p>2026</p>
+                </div>
+            </div>
+      
+            <div>
+                <div class="gallery-box">
+                    <a href="poster2025.png" data-lightbox="latest">
+                        <img src="poster2025.png" alt="new media anomalies poster">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>event poster for an on campus club</h3>
+                    <p>2025</p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="gallery-box">
+                    <a href="jrshow1.png" data-lightbox="latest">
+                        <img src="jrshow1.png" alt="jr show work">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>one of my junior show prints</h3>
+                    <p>2024</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="gallery-box">
+                    <a href="jrshow2.png" data-lightbox="latest">
+                        <img src="jrshow2.png" alt="Latest work 1">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>junior show poster</h3>
+                    <p>2024</p>
+                </div>
+            </div>
+    
+        </div>
+    
+    </section>
+    
+    
+    
+    
+    <section class="gallery-section">
+        <h2> </h2>
+    
+        <div class="description-box">
+            <p>
+                 work from my intro to digital design class i took 
+                during my first semester at purchase college.
+                 sites used: adobe indesign, illustrator & photoshop.
+            </p>
+
+            <p> (click each photo to enlarge)</p>
+        </div>
+    
+    
+    
+        <div class="gallery-grid">
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="dpposter1.png" data-lightbox="latest">
+                        <img src="dpposter1.png" alt="Digital Design Poster 1">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>pro choice awareness #1</h3>
+                    <p>2022</p>
+                </div>
+            </div>
+    
+              <div>
+                <div class="gallery-box">
+                    <a href="dpposter2.png" data-lightbox="latest">
+                        <img src="dpposter2.png" alt="Digital Design Poster 2">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>pro choice awareness #2</h3>
+                    <p>2022</p>
+                </div>
+            </div>
+    
+             <div>
+                <div class="gallery-box">
+                    <a href="dpposter3.png" data-lightbox="latest">
+                        <img src="dpposter3.png" alt="Digital Design Poster 3">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>pro choice awareness #3</h3>
+                    <p>2022</p>
+                </div>
+            </div>
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="anxiety1.png" data-lightbox="latest">
+                        <img src="anxiety1.png" alt="Digital Design Poster 4">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>mental health awareness #1</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+           <div>
+                <div class="gallery-box">
+                    <a href="anxiety2.png" data-lightbox="latest">
+                        <img src="anxiety2.png" alt="Digital Design Poster 5">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>mental health awareness #2</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+            <div>
+                <div class="gallery-box">
+                    <a href="anxiety3.png" data-lightbox="latest">
+                        <img src="anxiety3.png" alt="Digital Design Poster 6">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>mental health awareness #3</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+          <div>
+                <div class="gallery-box">
+                    <a href="script.png" data-lightbox="latest">
+                        <img src="script.png" alt="Digital Design Poster 7">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>type + color practice</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+          <div>
+                <div class="gallery-box">
+                    <a href="girlboss.png" data-lightbox="latest">
+                        <img src="girlboss.png" alt="Digital Design Poster 8">
+                    </a>
+                </div>
+            
+                <div class="gallery-caption">
+                    <h3>kerning practice</h3>
+                    <p>2026</p>
+                </div>
+            </div>
+    
+        </div>
+    
+    </section>
+
+
+    <hr>
+    </hr>
+    
+
+    <footer>
+
+
+        <p>
+        &copy; 2026 gabrielle eisenberg
+        </p>
+        
+        
+        <p>
+        let's connect!
+        </p>
+        
+        <p>
+        
+        <a href="mailto:youremail@email.com">email</a> |
+        
+        <a href="https://instagram.com/doodlegxb">instagram</a> |
+        
+        <a href="https://linkedin.com/in/gabrielle-eisenberg-419823242">linkedin</a> |
+        
+        <a href="https://www.youtube.com/@gxbgiana">youtube</a>
+        
+        </p>
+        
+        
+        </footer> 
+
+    <script src="dist/js/lightbox-plus-jquery.min.js"></script>
+
+</body>
+
+</html>

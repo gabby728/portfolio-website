@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>gabrielle eisenberg</title>
+
+<meta name="description"
+content="Portfolio of Gabrielle Eisenberg, a multimedia artist specializing in design, photography, coding, sound, and interactive media.">
+
+<link rel="icon" href="portrait.ico" type="image/x-icon">
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+
+/* BACKGROUND */
+
+body {
+
+    font-family: Georgia;
+
+    color: #333;
+
+    line-height: 1.7;
+
+    position: relative;
+
+    min-height: 100vh;
+
+}
+
+
+/* frontdoor.png opacity */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image: url("frontdoor.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-attachment: fixed;
+
+    opacity: .8;
+
+    z-index: -1;
+
+}
+
+
+
+/* HEADER */
+
+header {
+
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,.35),
+        rgba(0,0,0,.35)
+    ),
+    url("frontpan.png");
+
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+
+    color:white;
+
+    text-align:center;
+
+    padding:60px 20px;
+
+}
+
+
+
+/* SHINY TEXT */
+
+header h1 {
+
+    font-size:2.8rem;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+
+
+    background:linear-gradient(
+        240deg,
+        #ffffff 20%,
+        #d7b8ff 40%,
+        #8f5bd3 50%,
+        #d7b8ff 60%,
+        #ffffff 80%
+    );
+
+
+    background-size:200% auto;
+
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+
+
+    animation:shine 8s linear infinite;
+
+
+    text-shadow:0 0 15px rgba(255,255,255,.25);
+
+}
+
+
+
+@keyframes shine {
+
+    0% {
+
+        background-position:-200% center;
+
+    }
+
+
+    100% {
+
+        background-position:200% center;
+
+    }
+
+}
+
+
+
+header p {
+
+    font-size:1.15rem;
+
+}
+
+
+nav {
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    padding:8px;
+
+}
+
+
+nav a {
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    transition:.3s;
+
+}
+
+
+
+nav a:hover {
+
+    background:rgba(255,255,255,.18);
+
+}
+
+
+nav a.active {
+
+    border-bottom:2px solid white;
+
+}
+
+
+
+main {
+
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:20px 20px;
+
+    text-align:center;
+
+}
+
+
+.photo-gallery {
+
+    display:-ms-flexbox;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:50px auto;
+
+    max-width:1000px;
+
+}
+
+
+
+.photo-gallery img {
+
+    width:700px;
+
+    max-width:90%;
+
+    height:auto;
+
+    object-fit:contain;
+
+    border-radius:12px;
+
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.4);
+
+
+    transition:transform .3s ease;
+
+}
+
+
+
+.photo-gallery img:hover {
+
+    transform:scale(1.05);
+
+}
+
+.photo-container {
+    display:inline-block;
+    text-align:right;
+}
+
+.photo-credit {
+    font-size:.65rem;
+    color:white;
+    margin-top:5px;
+    opacity:.8;
+}
+
+.photo-credit a {
+    color: white;
+    text-decoration: none;
+    font-weight: none;
+    transition: opacity .3s ease;
+}
+
+.photo-credit a:hover {
+    text-decoration: none;
+    opacity: .6;
+}
+
+
+
+/* INTRO BOX */
+
+.intro {
+
+    max-width:750px;
+
+    margin:auto;
+
+
+    background:rgba(0,0,0,.30);
+
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.5);
+
+
+    padding:10px;
+
+
+    border-radius:10px;
+
+
+    backdrop-filter:blur(100px);
+
+}
+
+
+
+.intro p {
+
+    font-size:1.08rem;
+
+    color:white;
+
+    margin-bottom:30px;
+
+    text-shadow:0 0 10px rgba(0,0,0,.5);
+
+}
+
+
+.button {
+
+    display:inline-block;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:5px 10px;
+
+    border-radius:5px;
+
+    transition:.2s;
+    
+    text-shadow:0 0 10px rgba(0,0,0,.5);
+
+}
+
+
+
+.button:hover {
+
+    background:rgb(71,71,71);
+
+}
+
+
+
+/* DIVIDER */
+
+hr {
+
+    width:80%;
+
+    margin:70px auto;
+
+    border:none;
+
+    border-top:1px solid white;
+
+}
+
+
+
+/* FOOTER */
+
+footer {
+
+    text-align:center;
+
+    padding:30px 20px;
+
+    color:white;
+
+    text-shadow:0 0 10px rgba(0,0,0,.5);
+
+}
+
+
+
+footer p {
+
+    margin:3px 0;
+
+}
+
+
+
+footer a {
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+
+
+footer a:hover {
+
+    text-decoration:underline;
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+
+    header h1 {
+
+        font-size:2.2rem;
+
+    }
+
+
+    nav {
+
+        gap:6px;
+
+    }
+
+
+    .photo-gallery {
+
+        flex-direction:column;
+
+    }
+
+
+    .photo-gallery img {
+
+        width:90%;
+
+        height:auto;
+
+    }
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>gabrielle eisenberg</h1>
+
+<p>
+multimedia artist, former athlete, aspiring art educator
+</p>
+
+</header>
+
+
+
+
+<nav>
+
+<a class="active" href="index.html">home</a>
+<a href="design/index.html">design</a>
+<a href="photo/index.html">photo</a>
+<a href ="video/index.html">video</a>
+
+</nav>
+
+
+
+
+
+<main>
+
+
+<section class="photo-gallery">
+
+<img src="grad2.png"
+alt="graduation photo">
+
+<p class="photo-credit">
+    photo courtesy of
+    <a href="https://www.instagram.com/photography.paris/" target="_blank">
+        paris judy
+    </a>
+</p>
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section class="intro">
+
+<p>
+
+welcome to my portfolio! i'm gabby, a multimedia
+artist based in brooklyn, ny. my expertise spans many mediums, such as
+photo & video editing, social media content creation, writing poetry and
+cartooning! in may 2026, i earned a B.A in new media
+from SUNY purchase college, and have plans to earn an M.A
+in art education with my goal of becoming an elementary art teacher.
+i hope you enjoy my little corner of the web :) </p>
+
+
+
+<a class="button" href="https://www.instagram.com/p/DgK9YlIR2rP/">
+
+my latest upload!
+
+</a>
+
+
+</section>
+
+
+</main>
+
+
+
+
+<hr>
+
+
+
+
+<footer>
+
+
+<p>
+&copy; 2026 gabrielle eisenberg
+</p>
+
+
+<p>
+let's connect!
+</p>
+
+<p>
+
+<a href="mailto:youremail@email.com">email</a> |
+
+<a href="https://instagram.com/doodlegxb">instagram</a> |
+
+<a href="https://linkedin.com/in/gabrielle-eisenberg-419823242">linkedin</a> |
+
+<a href="https://www.youtube.com/@gxbgiana">youtube</a>
+
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html> 

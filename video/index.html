@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>gabrielle eisenberg</title>
+
+    <link rel="icon" href="portrait.ico" type="image/x-icon">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia;
+            color: #333;
+            line-height: 1.7;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("../frontdoor.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: .8;
+            z-index: -1;
+        }
+
+
+        /* HEADER */
+
+        header {
+            background-image:
+                linear-gradient(
+                    rgba(0,0,0,.35),
+                    rgba(0,0,0,.35)
+                ),
+                url("../frontpan.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+
+            background: linear-gradient(
+                240deg,
+                #ffffff 20%,
+                #d7b8ff 40%,
+                #8f5bd3 50%,
+                #d7b8ff 60%,
+                #ffffff 80%
+            );
+
+            background-size: 200% auto;
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+
+            animation: shine 8s linear infinite;
+
+            text-shadow: 0 0 15px rgba(255,255,255,.25);
+        }
+
+        @keyframes shine {
+
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: white;
+            text-shadow: 0 0 10px rgba(0,0,0,.5);
+        }
+
+
+        /* NAVIGATION */
+
+        nav {
+            background: rgba(0,0,0,.45);
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            padding: 8px;
+        }
+
+        nav a {
+            color: white;
+
+            text-decoration: none;
+
+            padding: 8px 14px;
+
+            border-radius: 6px;
+
+            transition: .3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,.18);
+        }
+
+        nav a.active {
+            border-bottom: 2px solid white;
+        }
+
+
+        /* MAIN */
+
+        main {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 20px 20px;
+        }
+
+
+        /* INTRO BOX */
+
+        .intro-box {
+            max-width: 750px;
+
+            margin: 0 auto 40px;
+
+            background: rgba(0,0,0,.5);
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-size: 1.05rem;
+
+            text-align: center;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,.35);
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            text-shadow: 0 0 8px rgba(0,0,0,.8);
+        }
+
+        .intro-box h2 {
+            font-size: 2rem;
+
+            margin-bottom: 10px;
+
+            text-shadow: 0 0 10px rgba(0,0,0,.5);
+        }
+
+        .intro-box p {
+            font-size: 1.1rem;
+
+            text-shadow: 0 0 8px rgba(0,0,0,.5);
+        }
+
+
+        /* VIDEO GALLERY */
+
+       .gallery {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 40px;
+
+    justify-items: center;
+
+    width: 100%;
+
+    margin: 40px auto 80px;
+}
+
+
+        /* VIDEO BOX */
+
+        .videobox {
+            width: 100%;
+
+            max-width: 550px;
+
+            text-align: center;
+        }
+
+.video-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.4);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.video-thumbnail:hover {
+    transform: scale(1.02);
+
+    box-shadow:
+        0 18px 35px rgba(0,0,0,.55);
+}
+
+
+
+        /* YOUTUBE VIDEO */
+
+      .videobox iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 12px;
+}
+
+        .videobox iframe:hover {
+            transform: scale(1.02);
+
+            box-shadow:
+                0 18px 35px rgba(0,0,0,.55);
+        }
+
+
+        /* VIDEO CAPTION */
+
+        .video-caption {
+            margin-top: 10px;
+
+            text-align: center;
+
+            color: white;
+
+            font-size: 0.95rem;
+
+            text-shadow:
+                0 0 8px rgba(0,0,0,.8);
+        }
+
+
+        /* SECTION TITLE */
+
+        .section-title {
+            color: white;
+
+            text-align: center;
+
+            margin: 90px 0 35px;
+
+            font-size: 2rem;
+
+            text-shadow:
+                0 0 10px rgba(0,0,0,.5);
+        }
+
+
+        /* HORIZONTAL LINE */
+
+        hr {
+            width: 80%;
+
+            margin: 70px auto;
+
+            border: none;
+
+            border-top: 1px solid white;
+        }
+
+
+       /* FOOTER */
+
+footer {
+    width: 100%;
+    clear: both;
+
+    text-align: center;
+
+    padding: 30px 20px 40px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px rgba(0,0,0,.5);
+}
+
+footer hr {
+    width: 80%;
+    margin: 70px auto 30px;
+
+    border: none;
+    border-top: 1px solid white;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+        footer a {
+            color: white;
+
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .videobox {
+                max-width: 600px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>gabrielle eisenberg</h1>
+
+        <p>video editing work</p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="../index.html">home</a>
+
+        <a href="../design/index.html">design</a>
+
+        <a href="../photo/index.html">photo</a>
+
+        <a class="active" href="../video/index.html">video</a>
+
+    </nav>
+
+
+    <main>
+
+
+        <!-- INTRODUCTION -->
+
+        <div class="intro-box">
+
+            <p>
+                video pieces i've uploaded to my youtube channel! </p>
+                <p> software used across all uploads: adobe premiere pro, after effects, photoshop, procreate & capcut
+            </p>
+            <p> (click image to play video in another window)</p>
+
+        </div>
+
+
+        <!-- VIDEO GALLERY -->
+
+        <div class="gallery">
+
+<div class="videobox">
+
+    <a
+        href="https://www.youtube.com/watch?v=oeeKleNWAbk&t=1667s"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <img
+             src="longisland.jpg" 
+            alt="coming this summer: a vacation vlog"
+            class="video-thumbnail">  
+
+    </a>
+
+    <p class="video-caption">
+        coming this summer: a vacation vlog
+    </p>
+   <p class="video-caption">(2026)</p>
+
+</div>
+
+
+
+     <!-- VIDEO 2 -->
+
+<div class="videobox">
+
+    <a
+        href="https://www.youtube.com/watch?v=hwNP_15MQdo"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <img
+             src="colorwar.jpeg" 
+            alt="senior thesis project: we will always have camp"
+            class="video-thumbnail">  
+
+    </a>
+
+    <p class="video-caption">
+        my senior thesis project: we will always have camp
+    </p>
+   <p class="video-caption">(2026)</p>
+
+</div>
+
+
+            <!-- VIDEO 3 -->
+
+            <div class="videobox">
+
+    <a
+        href="https://www.youtube.com/watch?v=1LNWGxhNZug"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <img
+             src="tree.jpeg" 
+            alt="fake political party campaign ad"
+            class="video-thumbnail">  
+
+    </a>
+
+    <p class="video-caption">
+        O.A.K. party: fake political party campaign ad</p>
+<p class="video-caption">(2025)</p>
+
+</div>
+
+ <!-- VIDEO 4 -->
+
+
+         <div class="videobox">
+
+    <a
+        href="https://www.youtube.com/watch?v=6CYgkY22smc"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <img
+             src="swing.png" 
+            alt="pov you're a swingset"
+            class="video-thumbnail">  
+
+    </a>
+
+    <p class="video-caption">
+        pov: you're a swingset </p>
+<p class="video-caption">(2025)</p>
+
+    </div>
+            <!-- VIDEO 5 -->
+
+        <div class="videobox">
+
+    <a
+        href="https://www.youtube.com/watch?v=yOJzvB-R3VY"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <img
+             src="brat.png" 
+            alt="no brat?"
+            class="video-thumbnail">  
+
+    </a>
+
+    <p class="video-caption">
+        no brat? </p>
+<p class="video-caption">(2024)</p>
+
+</div>
+
+        </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <hr>
+
+        <p>&copy; 2026 gabrielle eisenberg</p>
+
+        <p>let's connect!</p>
+
+        <p>
+
+            <a href="mailto:youremail@email.com">email</a> |
+
+            <a href="https://instagram.com/doodlegxb">
+                instagram
+            </a> |
+
+            <a href="https://linkedin.com/in/gabrielle-eisenberg-419823242">
+                linkedin
+            </a> |
+
+            <a href="https://www.youtube.com/@gxbgiana">
+                youtube
+            </a>
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

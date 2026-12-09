@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gabrielle eisenberg</title>
+    <link rel="icon" href="portrait.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="dist/css/lightbox.min.css">
+
+
+    <style>
+     *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth; 
+}
+
+body{
+    font-family:Georgia;
+    color:#333;
+    line-height:1.7;
+    position:relative;
+    min-height:100vh;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:url("frontdoor.png");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    opacity:.8;
+    z-index:-1;
+}
+
+header{
+
+    background-image: linear-gradient(rgba(0,0,0,.35),
+        rgba(0,0,0,.35)
+    ),
+    url("frontpan.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+header h1{
+
+    font-size:2.8rem;
+    font-weight:bold;
+    margin-bottom:10px;
+
+    background:linear-gradient(
+        240deg,
+        #ffffff 20%,
+        #d7b8ff 40%,
+        #8f5bd3 50%,
+        #d7b8ff 60%,
+        #ffffff 80%
+    );
+
+    background-size:200% auto;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+
+    animation:shine 8s linear infinite;
+
+    text-shadow:0 0 15px rgba(255,255,255,.25);
+}
+
+@keyframes shine{
+
+0%{
+background-position:-200% center;
+}
+
+100%{
+background-position:200% center;
+}
+
+}
+
+header p{
+    font-size:1.1rem;
+    color:white;
+    text-shadow:0 0 10px rgba(0,0,0,.5);
+}
+
+nav{
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    padding:8px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    background:rgba(255,255,255,.18);
+
+}
+
+nav a.active{
+
+    border-bottom:2px solid white;
+
+}
+
+    main{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:20px 20px;
+
+}   
+
+.intro-box{
+    max-width: 750px;
+    margin: 0 auto 40px;
+
+    background: rgba(0,0,0,.5);
+    padding: 20px;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 1.05rem;
+
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.35);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    text-shadow: 0 0 8px rgba(0,0,0,.8);
+
+}
+
+.intro-box h2{
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0,0,0,.5);
+}
+
+.intro-box p{
+    font-size: 1.1rem;
+    text-shadow: 0 0 8px rgba(0,0,0,.5);
+}
+
+
+
+        h1 {
+            font-size: 36px;
+
+        }
+
+        .headerphoto {
+            float: center;
+        }
+
+.imagebox{
+
+    width:100%;
+    max-width:500px;
+}
+.imagebox img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:12px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.imagebox img:hover{
+    transform:scale(1.02);
+    box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+
+.image-caption{
+    margin-top: 8px;
+    text-align: center;
+    color: white;
+    font-size: 0.85rem;
+    text-shadow: 0 0 6px rgba(0,0,0,.7);
+}
+
+.imagebox3{
+
+    width:420px;
+
+}
+
+.imagebox3 img{
+
+    width:100%;
+
+    height:auto;
+
+    border-radius:12px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+
+    transition:.3s;
+
+}
+
+.imagebox3 img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.imagebox img,
+.imagebox3 img{
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.imagebox img:hover,
+.imagebox3 img:hover{
+
+    transform:scale(1.04);
+
+    box-shadow:
+        0 18px 35px rgba(0,0,0,.55);
+
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:30px;
+    justify-items:center;
+    margin:40px auto;
+}
+
+@media (max-width: 768px){
+    .gallery{
+        grid-template-columns:1fr;
+    }
+}
+
+
+        .clearfix {
+            clear: both;
+        }
+
+        .section-title{
+
+    color:white;
+
+    text-align:center;
+
+    margin:90px 0 35px;
+
+    font-size:2rem;
+
+    text-shadow:0 0 10px rgba(0,0,0,.5);
+
+}
+
+hr{
+    width:80%;
+    margin:70px auto;
+    border:none;
+    border-top:1px solid white;
+}
+
+footer{
+
+    text-align:center;
+
+    padding:30px 20px;
+
+    color:white;
+
+    text-shadow:0 0 10px rgba(0,0,0,.5);
+
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1> gabrielle eisenberg </h1>
+        <p> photography work</p>
+    </header>
+
+    <nav>
+        <a href="../index.html">home </a>
+        <a href="../design/index.html">design</a>
+        <a class="active" href="../photo/index.html">photo</a>
+        <a href="../video/index.html"> video</a>
+
+        </a>
+    </nav> 
+
+    <main>
+
+<div class="intro-box">
+    <p>
+        portraits, edited collages & landscapes taken in my intro to digital photography class at purchase college.
+        (2023-2024) <p> cameras used: Nikon D3100, Canon EOS M6 MKII, iPhone 13 Pro. </p>
+        sites used: adobe photoshop & adobe lightroom.  </p>
+    <p> (click each photo to enlarge) </p>
+</div>
+
+
+<!-- <h2 class="section-title">section name</h2> -->
+
+<!-- start of gallery -->
+<div class="gallery">
+
+    <div class="imagebox">
+        <a href="sophyear1.png" data-lightbox="photo">
+            <img src="sophyear1.png" alt="photography work">
+        </a>
+         <p class="image-caption">fort awesome dorm</p>
+    </div>
+
+
+     <div class="imagebox">
+        <a href="sophyear2.png" data-lightbox="photo">
+            <img src="sophyear2.png" alt="photography work">
+        </a>
+         <p class="image-caption">great lawn</p>
+    </div>
+
+      <div class="imagebox">
+        <a href="sophyear17.png" data-lightbox="photo">
+            <img src="sophyear17.png" alt="photography work">
+        </a>
+         <p class="image-caption">stephen sanchez</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear4.png" data-lightbox="photo">
+            <img src="sophyear4.png" alt="photography work">
+        </a>
+         <p class="image-caption">calendar writing</p>
+    </div>
+
+        <div class="imagebox">
+        <a href="sophyear5.png" data-lightbox="photo">
+            <img src="sophyear5.png" alt="photography work">
+        </a>
+         <p class="image-caption">metro north</p>
+    </div>
+
+        <div class="imagebox">
+        <a href="sophyear7.png" data-lightbox="photo">
+            <img src="sophyear7.png" alt="photography work">
+        </a>
+         <p class="image-caption">metro north 2</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear9.png" data-lightbox="photo">
+            <img src="sophyear9.png" alt="photography work">
+        </a>
+         <p class="image-caption">food drive</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear18.png" data-lightbox="photo">
+            <img src="sophyear18.png" alt="photography work">
+        </a>
+         <p class="image-caption">stephen day</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear10.png" data-lightbox="photo">
+            <img src="sophyear10.png" alt="photography work">
+        </a>
+         <p class="image-caption">o' blurry night</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear11.png" data-lightbox="photo">
+            <img src="sophyear11.png" alt="photography work">
+        </a>
+         <p class="image-caption">sweet tooth</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear12.png" data-lightbox="photo">
+            <img src="sophyear12.png" alt="photography work">
+        </a>
+         <p class="image-caption">dead end</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear13.png" data-lightbox="photo">
+            <img src="sophyear13.png" alt="photography work">
+        </a>
+         <p class="image-caption">schweppes</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear14.png" data-lightbox="photo">
+            <img src="sophyear14.png" alt="photography work">
+        </a>
+         <p class="image-caption">eras</p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear15.png" data-lightbox="photo">
+            <img src="sophyear15.png" alt="photography work">
+        </a>
+         <p class="image-caption">mommy & me </p>
+    </div>
+
+       <div class="imagebox">
+        <a href="sophyear16.png" data-lightbox="photo">
+            <img src="sophyear16.png" alt="photography work">
+        </a>
+         <p class="image-caption">bedroom</p>
+    </div>
+         <div class="imagebox">
+        <a href="sophyear3.png" data-lightbox="photo">
+            <img src="sophyear3.png" alt="photography work">
+        </a>
+         <p class="image-caption">tennis court gate</p>
+    </div>
+
+     <div class="imagebox">
+        <a href="sophyear8.png" data-lightbox="photo">
+            <img src="sophyear8.png" alt="photography work">
+        </a>
+         <p class="image-caption">otherwordly stop</p>
+    </div>
+
+            <div class="imagebox">
+        <a href="sophyear6.png" data-lightbox="photo">
+            <img src="sophyear6.png" alt="photography work">
+        </a>
+         <p class="image-caption">book worms</p>
+    </div>
+
+            <div class="imagebox">
+        <a href="sophyear20.png" data-lightbox="photo">
+            <img src="sophyear20.png" alt="photography work">
+        </a>
+         <p class="image-caption">vulgar seat </p>
+    </div>
+
+    <div class="imagebox">
+        <a href="sophyear19.png" data-lightbox="photo">
+            <img src="sophyear19.png" alt="photography work">
+        </a>
+         <p class="image-caption">stephen sanchez 2</p>
+</div>
+
+<!-- end of gallery -->
+
+
+
+    </main>
+
+    <footer>
+        <hr>
+
+<p>&copy; 2026 gabrielle eisenberg</p>
+
+<p>let's connect!</p>
+
+<p>
+
+<a href="mailto:youremail@email.com">email</a> |
+<a href="https://instagram.com/doodlegxb">instagram</a> |
+<a href="https://linkedin.com/in/gabrielle-eisenberg-419823242">linkedin</a> |
+<a href="https://www.youtube.com/@gxbgiana">youtube</a>
+
+</p>
+
+</footer>
+
+
+    <script src="dist/js/lightbox-plus-jquery.min.js"></script>
+
+</body>
+
+</html>
