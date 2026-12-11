@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>gabrielle eisenberg</title>
+
+    <link rel="icon" href="portrait.ico" type="image/x-icon">
+
+    <style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Georgia;
+        color: #333;
+        line-height: 1.7;
+        position: relative;
+        min-height: 100vh;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("frontdoor.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        opacity: .8;
+        z-index: -1;
+    }
+
+    header {
+        background-image: linear-gradient(
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.35)
+        ), url("frontpan.png");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    header h1 {
+        font-size: 2.8rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+
+        background: linear-gradient(
+            240deg,
+            #ffffff 20%,
+            #d7b8ff 40%,
+            #8f5bd3 50%,
+            #d7b8ff 60%,
+            #ffffff 80%
+        );
+
+        background-size: 200% auto;
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+        animation: shine 8s linear infinite;
+
+        text-shadow: 0 0 15px rgba(255,255,255,.25);
+    }
+
+    @keyframes shine {
+        0% {
+            background-position: -200% center;
+        }
+
+        100% {
+            background-position: 200% center;
+        }
+    }
+
+    header p {
+        font-size: 1.1rem;
+        color: white;
+        text-shadow: 0 0 10px rgba(0,0,0,.5);
+    }
+
+    nav {
+        background: rgba(0,0,0,.45);
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        transition: .3s;
+    }
+
+    nav a:hover {
+        background: rgba(255,255,255,.18);
+    }
+
+    nav a.active {
+        border-bottom: 2px solid white;
+    }
+
+    main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .intro-box {
+        max-width: 750px;
+        margin: 0 auto 40px;
+        background: rgba(0,0,0,.5);
+        padding: 20px;
+        border-radius: 10px;
+        color: white;
+        font-size: 1.05rem;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,.35);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        text-shadow: 0 0 8px rgba(0,0,0,.8);
+    }
+
+    .intro-box h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px rgba(0,0,0,.5);
+    }
+
+    .intro-box p {
+        font-size: 1.1rem;
+        text-shadow: 0 0 8px rgba(0,0,0,.5);
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .headerphoto {
+        float: center;
+    }
+
+    .imagebox {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .imagebox img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,.35);
+        transition:
+            transform .3s ease,
+            box-shadow .3s ease;
+    }
+
+    .imagebox img:hover {
+        transform: scale(1.02);
+        box-shadow: 0 14px 30px rgba(0,0,0,.45);
+    }
+
+    .image-caption {
+        margin-top: 8px;
+        text-align: center;
+        color: white;
+        font-size: 0.85rem;
+        text-shadow: 0 0 6px rgba(0,0,0,.7);
+    }
+
+    .imagebox3 {
+        width: 420px;
+    }
+
+    .imagebox3 img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.4);
+        transition: .3s;
+    }
+
+    .imagebox3 img:hover {
+        transform: scale(1.05);
+    }
+
+    .imagebox img,
+    .imagebox3 img {
+        transition:
+            transform .3s ease,
+            box-shadow .3s ease;
+    }
+
+    .imagebox img:hover,
+    .imagebox3 img:hover {
+        transform: scale(1.04);
+        box-shadow: 0 18px 35px rgba(0,0,0,.55);
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        justify-items: center;
+        margin: 40px auto;
+    }
+
+    @media (max-width: 768px) {
+        .gallery {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* =================================
+       POETRY INSTRUCTIONS
+    ================================= */
+
+    .poetry-instructions {
+        max-width: 650px;
+        margin: 35px auto -20px;
+        padding: 14px 20px;
+        background: rgba(0,0,0,.5);
+        border-radius: 10px;
+        color: white;
+        text-align: center;
+        font-size: .95rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,.3);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        text-shadow: 0 0 8px rgba(0,0,0,.5);
+    }
+
+    /* =================================
+       POETRY GALLERY
+    ================================= */
+
+    .poetry-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        width: 100%;
+        max-width: 950px;
+        margin: 50px auto;
+        align-items: stretch;
+    }
+
+    .poem-box {
+        background: rgba(0,0,0,.6);
+        width: 100%;
+        height: 380px;
+        padding: 25px;
+        border-radius: 12px;
+        color: white;
+        box-shadow: 0 10px 25px rgba(0,0,0,.35);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .poem-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.5);
+    }
+
+    .poem-title {
+        font-size: 1.3rem;
+        text-align: center;
+        margin-bottom: 2px;
+        color: white;
+    }
+
+    /* NEW: YEAR UNDER POEM TITLE */
+
+    .poem-year {
+        font-size: .85rem;
+        color: rgba(255,255,255,.7);
+        text-align: center;
+        margin-bottom: 12px;
+        letter-spacing: 1px;
+    }
+
+    .poem-divider {
+        width: 35%;
+        margin: 0 auto 20px;
+        border: none;
+        border-top: 1px solid rgba(255,255,255,.4);
+    }
+
+    .poem-text {
+        width: 100%;
+        font-size: .95rem;
+        line-height: 1.7;
+        text-align: center;
+        white-space: pre-line;
+        color: white;
+    }
+
+    /* =================================
+       TEXT LIGHTBOX
+    ================================= */
+
+    .poem-lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        background: rgba(0,0,0,.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+    }
+
+    .poem-lightbox-content {
+        background: rgba(30,30,30,.95);
+        color: white;
+        width: 100%;
+        max-width: 750px;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 45px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0,0,0,.6);
+        position: relative;
+    }
+
+    .poem-lightbox-close {
+        position: absolute;
+        top: 12px;
+        right: 20px;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+        background: none;
+        border: none;
+        line-height: 1;
+    }
+
+    .poem-lightbox-close:hover {
+        color: #d7b8ff;
+    }
+
+    .poem-lightbox-content .poem-title {
+        font-size: 1.7rem;
+        margin-bottom: 2px;
+    }
+
+    /* YEAR IN EXPANDED POEM */
+
+    .poem-lightbox-content .poem-year {
+        margin-bottom: 20px;
+        font-size: .9rem;
+    }
+
+    .poem-lightbox-content .poem-text {
+        font-size: 1.1rem;
+        line-height: 2;
+    }
+
+    @media (max-width: 768px) {
+        .poetry-container {
+            grid-template-columns: 1fr;
+            max-width: 500px;
+            gap: 20px;
+            margin: 35px auto;
+        }
+
+        .poem-box {
+            height: 350px;
+            padding: 25px 20px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .poem-lightbox {
+            padding: 15px;
+        }
+
+        .poem-lightbox-content {
+            padding: 45px 20px 30px;
+        }
+
+        .poem-lightbox-content .poem-title {
+            font-size: 1.4rem;
+        }
+
+        .poem-lightbox-content .poem-text {
+            font-size: 1rem;
+        }
+    }
+
+    .clearfix {
+        clear: both;
+    }
+
+    .section-title {
+        color: white;
+        text-align: center;
+        margin: 90px 0 35px;
+        font-size: 2rem;
+        text-shadow: 0 0 10px rgba(0,0,0,.5);
+    }
+
+    hr {
+        width: 80%;
+        margin: 70px auto;
+        border: none;
+        border-top: 1px solid white;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px 20px;
+        color: white;
+        text-shadow: 0 0 10px rgba(0,0,0,.5);
+    }
+
+    footer a {
+        color: white;
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    .instagram-link a,
+.instagram-link a:visited,
+.instagram-link a:hover,
+.instagram-link a:active {
+    color: white;
+    text-decoration: none;
+    text-shadow: 0 0 8px rgba(0,0,0,.5);
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>gabrielle eisenberg</h1>
+        <p>collection of poetry</p>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="../index.html">home</a>
+        <a href="../design/index.html">design</a>
+        <a href="../photo/index.html">photo</a>
+        <a href="../video/index.html">video</a>
+        <a class="active" href="../poetry/index.html">poetry</a>
+    </nav>
+
+    <main>
+
+        <!-- POETRY INSTRUCTIONS -->
+
+        <div class="poetry-instructions">
+            click on a poem to open, then scroll to read the full text.
+        </div>
+
+        <!-- =================================
+             START OF POETRY COLLECTION
+        ================================== -->
+
+        <div class="poetry-container">
+
+            <!-- POEM 1 -->
+
+            <div class="poem-box" tabindex="0" role="button"
+                 aria-label="Open the scorpion and the fish">
+
+                <h2 class="poem-title">
+                    the scorpion and the fish
+                </h2>
+
+                <p class="poem-year">2025</p>
+
+                <hr class="poem-divider">
+
+                <p class="poem-text"><em>bring some groceries for the kids.</em>
+
+<em>they’ve been asking for snacks.</em>
+
+anything u want.
+
+you’re so strong, kitty kat.
+
+although you call me a rock
+
+my heart is soft as a cloud for you.
+
+the way i coach
+
+the way i raise
+
+you’re our greatest teacher.
+
+<em>here, take this list.</em>
+
+<em>take your time,</em>
+
+<em>head to our old house on hylan</em>
+
+i’ll be here when you get back.
+
+<em>tell the lion cubs i love them.</em></p>
+
+            </div>
+
+            <!-- POEM 2 -->
+
+            <div class="poem-box" tabindex="0" role="button"
+                 aria-label="Open vase watching">
+
+                <h2 class="poem-title">
+                    vase watching
+                </h2>
+
+                <p class="poem-year">2026</p>
+
+                <hr class="poem-divider">
+
+                <p class="poem-text">the prosecco didn’t help me process shit.
+
+i am still as fragile as the 7 year old who handled this change alone.
+
+left without a maternal grace,
+
+so i manically pace the dining room
+
+softly lifting you from your saran wrap closet into my lap deposit.
+
+and i release.
+
+and release some more.
+
+until its time to close up your door.</p>
+
+            </div>
+
+            <!-- POEM 3 -->
+
+            <div class="poem-box" tabindex="0" role="button"
+                 aria-label="Open untouched">
+
+                <h2 class="poem-title">
+                    untouched
+                </h2>
+
+                <p class="poem-year">2025</p>
+
+                <hr class="poem-divider">
+
+                <p class="poem-text">i had to feel
+
+now my brain is scrambled with what ifs.
+
+that i need to remain stagnant.
+
+kept in shiny plastic.
+
+hoping i wont be peeled.
+
+if i am
+
+all the imperfections slowly collect dust.
+
+and my only protection is tucked far away.
+
+i’m not ready to reach the bottom
+
+to grab the brick.
+
+to save a life that isn’t my own.
+
+i’ll have some shitty dives,
+
+and they’ll feel like knives,
+
+but i’ll have grown.</p>
+
+            </div>
+
+            <!-- POEM 4 -->
+
+            <div class="poem-box" tabindex="0" role="button"
+                 aria-label="Open true">
+
+                <h2 class="poem-title">
+                    true?
+                </h2>
+
+                <p class="poem-year">2026</p>
+
+                <hr class="poem-divider">
+
+                <p class="poem-text">he offers his bed
+
+i want to deny
+
+he makes the effort
+
+i try not to cry
+
+because why would he slide that way?
+
+i apologize for nothing
+
+but he doesn’t seem to mind.
+
+do i keep going?
+
+it would be good.
+
+stop prying.
+
+it’s only a matter of time til my eyes are blinded by what i’ve always wanted.</p>
+
+            </div>
+
+<!-- POEM 5 -->
+
+<div class="poem-box" tabindex="0" role="button"
+     aria-label="Open self inflicted library">
+
+    <h2 class="poem-title">
+        self inflicted library
+    </h2>
+
+    <p class="poem-year">2026</p>
+
+    <hr class="poem-divider">
+
+    <p class="poem-text">i am in the constant mode of 
+
+picking and choosing.
+
+weighing out the odds of what could be
+
+and what can definitely not. 
+
+but they never turn to me.
+
+only with a tiny open of the mouth is when they know who they’re messing with. 
+
+one peep and i’ve lost.
+
+one thought too deep and i’ve buried myself. 
+
+so how do i know when to stop?
+
+until i’m told to shut it,
+
+i’ll keep moping about my favorite picks and decisions staying on the shelves,
+
+because who would want a used copy?</p>
+
+</div>
+
+
+<!-- POEM 6 -->
+
+<div class="poem-box" tabindex="0" role="button"
+     aria-label="Open runner up">
+
+    <h2 class="poem-title">
+        runner up
+    </h2>
+
+    <p class="poem-year">2022</p>
+
+    <hr class="poem-divider">
+
+    <p class="poem-text">we were inseparable 
+
+while being your second option.
+
+claiming you have a strict past
+
+yet traveling without me. 
+
+am i as significant as a silver metal?
+
+or is there a silver lining you have yet to share with me?</p>
+
+</div>
+
+        </div>
+
+        <!-- END OF POETRY COLLECTION -->
+
+    </main>
+
+    <!-- =================================
+         POEM LIGHTBOX WINDOW
+    ================================== -->
+
+    <div class="poem-lightbox" id="poemLightbox"
+         role="dialog" aria-modal="true"
+         aria-labelledby="lightboxTitle">
+
+        <div class="poem-lightbox-content">
+
+            <button class="poem-lightbox-close"
+                    id="closePoemButton"
+                    aria-label="Close poem">
+                &times;
+            </button>
+
+            <h2 class="poem-title" id="lightboxTitle"></h2>
+
+            <p class="poem-year" id="lightboxYear"></p>
+
+            <hr class="poem-divider">
+
+            <div class="poem-text" id="lightboxText"></div>
+
+        </div>
+
+    </div>
+
+    <!-- INSTAGRAM POETRY LINK -->
+
+<div class="poetry-instructions instagram-link">
+
+    <a href="https://instagram.com/doodlegxb"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        looking for more?
+        <br>
+        click here, then head to my "📝" highlight on instagram!
+
+    </a>
+
+</div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <hr>
+
+        <p>&copy; 2026 gabrielle eisenberg</p>
+
+        <p>let's connect!</p>
+
+        <p>
+            <a href="mailto:youremail@email.com">email</a> |
+            <a href="https://instagram.com/doodlegxb">instagram</a> |
+            <a href="https://linkedin.com/in/gabrielle-eisenberg-419823242">linkedin</a> |
+            <a href="https://www.youtube.com/@gxbgiana">youtube</a>
+        </p>
+
+    </footer>
+
+    <!-- =================================
+         LIGHTBOX JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+        const lightbox = document.getElementById("poemLightbox");
+        const lightboxTitle = document.getElementById("lightboxTitle");
+        const lightboxYear = document.getElementById("lightboxYear");
+        const lightboxText = document.getElementById("lightboxText");
+        const closeButton = document.getElementById("closePoemButton");
+        const poemBoxes = document.querySelectorAll(".poem-box");
+
+        function openPoem(poem) {
+
+            const title = poem.querySelector(".poem-title");
+            const year = poem.querySelector(".poem-year");
+            const text = poem.querySelector(".poem-text");
+
+            lightboxTitle.textContent = title.textContent.trim();
+            lightboxYear.textContent = year.textContent.trim();
+
+            // Preserve original poem formatting and italics.
+            lightboxText.innerHTML = text.innerHTML;
+
+            lightbox.style.display = "flex";
+            document.body.style.overflow = "hidden";
+
+            closeButton.focus();
+        }
+
+        function closePoem() {
+            lightbox.style.display = "none";
+            document.body.style.overflow = "";
+        }
+
+        poemBoxes.forEach(poem => {
+
+            poem.addEventListener("click", function() {
+                openPoem(this);
+            });
+
+            poem.addEventListener("keydown", function(event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openPoem(this);
+                }
+            });
+
+        });
+
+        closeButton.addEventListener("click", closePoem);
+
+        lightbox.addEventListener("click", function(event) {
+            if (event.target === lightbox) {
+                closePoem();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" &&
+                lightbox.style.display === "flex") {
+                closePoem();
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+
+
+
